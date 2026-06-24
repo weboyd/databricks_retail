@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "genie-pricing-mcp": {
+      "type": "http",
+      "url": "${GENIE_PRICING_MCP_URL}/mcp"
+    }
+  }
+}

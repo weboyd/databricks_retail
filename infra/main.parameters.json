@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourceGroupName": {
+      "value": "databricks_retail_poc"
+    },
+    "environmentName": {
+      "value": "demo-sandbox"
+    },
+    "location": {
+      "value": "swedencentral"
+    },
+    "aiFoundryResourceName": {
+      "value": "ibmarketpricingfdry"
+    },
+    "aiFoundryProjectName": {
+      "value": "ib-market-pricing"
+    },
+    "principalId": {
+      "value": "${AZURE_PRINCIPAL_ID}"
+    },
+    "principalType": {
+      "value": "${AZURE_PRINCIPAL_TYPE}"
+    },
+    "aiProjectDeploymentsJson": {
+      "value": "${AI_PROJECT_DEPLOYMENTS=[]}"
+    },
+    "enableMonitoring": {
+      "value": true
+    },
+    "enableHostedAgents": {
+      "value": true
+    },
+    "enableCapabilityHost": {
+      "value": false
+    },
+    "apimBaseUrl": {
+      "value": "${APIM_BASE_URL=}"
+    },
+    "apimServiceName": {
+      "value": "ibmarketpricingapim"
+    },
+    "apimPublisherName": {
+      "value": "${APIM_PUBLISHER_NAME=Wes Boyd}"
+    },
+    "apimPublisherEmail": {
+      "value": "${APIM_PUBLISHER_EMAIL=wes.boyd@capgemini.com}"
+    },
+    "apimScope": {
+      "value": "${APIM_SCOPE=api://apim/.default}"
+    },
+    "databricksWorkspaceUrl": {
+      "value": "https://adb-7405611312662438.18.azuredatabricks.net/?o=7405611312662438"
+    },
+    "databricksGenieSpaceName": {
+      "value": "Market Product Pricing Analysis"
+    }
+  }
+}

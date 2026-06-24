@@ -1,0 +1,95 @@
+{
+  "name": "imperial-brands-market-pricing-assistant",
+  "version": "1.0.0",
+  "speckit": "specs/SPEC.md",
+  "description": "Chat agent for Imperial Brands vape and nicotine pricing trends using Foundry, Azure APIM, and Databricks Genie.",
+  "status": "generated",
+  "phase_reached": "B",
+  "generated_files": [
+    "AGENTS.md",
+    "README.md",
+    "specs/SPEC.md",
+    "specs/manifest.json",
+    "specs/demo-deck.html",
+    "specs/prep-guide.html",
+    "src/agent/config/imperial-brands-pricing.json",
+    "src/agent/mcp-config.json",
+    "src/agent/skills/market-pricing-chat/SKILL.md",
+    "src/mcp/README.md",
+    "src/mcp/genie_pricing_mcp/__init__.py",
+    "src/mcp/genie_pricing_mcp/server.py",
+    "src/workspace/README.md",
+    "tests/demo-rehearsal.md",
+    "tests/eval_dataset.jsonl",
+    "tests/killer-prompts.md"
+  ],
+  "traits": [
+    "data-sourcing-api-integration",
+    "processing-analysis",
+    "output-conversation",
+    "interaction-conversational",
+    "temporal-on-demand",
+    "state-session-based",
+    "action-criticality-read-only"
+  ],
+  "business_rules_count": 8,
+  "skills": [
+    {
+      "name": "market-pricing-chat",
+      "implements": [
+        "BR-001",
+        "BR-002",
+        "BR-003",
+        "BR-004",
+        "BR-005",
+        "BR-006",
+        "BR-007",
+        "BR-008"
+      ]
+    }
+  ],
+  "mock_systems": [],
+  "compliance": {
+    "pii": false,
+    "auth_required_sources": [
+      "Azure APIM",
+      "Databricks Genie"
+    ],
+    "regulatory": [
+      "tobacco-age-restricted-content"
+    ]
+  },
+  "deployment_manifest": {
+    "module_selectors": {
+      "foundry-account": "yes",
+      "ai-search": "yes",
+      "foundry-iq-index": "yes",
+      "aca-mcp": "yes",
+      "workspace-ui": "yes",
+      "key-vault": "no",
+      "cosmos-db": "no",
+      "event-grid": "no",
+      "app-insights": "yes",
+      "bot": "no"
+    },
+    "services": [
+      { "name": "agent", "host": "azure.ai.agent", "src": "src/agent" },
+      { "name": "mcp", "host": "containerapp", "src": "src/mcp" },
+      { "name": "workspace", "host": "containerapp", "src": "src/workspace" }
+    ],
+    "scheduled_jobs": [],
+    "channels": [
+      { "name": "Foundry playground", "type": "web", "service": "agent" },
+      { "name": "Analyst workspace", "type": "web", "service": "workspace" }
+    ],
+    "expected_resource_types": [
+      "Microsoft.CognitiveServices/accounts",
+      "Microsoft.Search/searchServices",
+      "Microsoft.App/managedEnvironments",
+      "Microsoft.App/containerApps",
+      "Microsoft.ManagedIdentity/userAssignedIdentities",
+      "Microsoft.ContainerRegistry/registries",
+      "Microsoft.Insights/components"
+    ]
+  }
+}

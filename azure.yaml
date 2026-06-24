@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+requiredVersions:
+    extensions:
+        azure.ai.agents: '>=0.1.30-preview'
+name: databricks-retail-market-pricing
+metadata:
+    template: threadlight-deploy-minimal
+services:
+    genie-pricing-mcp:
+        project: ./src/mcp
+        host: containerapp
+        language: docker
+        docker:
+            path: ./Dockerfile
+            context: .
+            remoteBuild: true
+    imperial-brands-market-pricing-assistant:
+        project: ./src/agent
+        host: azure.ai.agent
+        language: docker
+        docker:
+            remoteBuild: true
+        config:
+            container:
+                resources:
+                    cpu: "1"
+                    memory: 2Gi
+            deployments:
+                - model:
+                    format: OpenAI
+                    name: gpt-5.4
+                    version: "2026-03-05"
+                  name: gpt-5.4
+                  sku:
+                    capacity: 120
+                    name: GlobalStandard
+    workspace:
+        project: ./src/workspace
+        host: containerapp
+        language: docker
+        docker:
+            path: ./Dockerfile
+            context: .
+            remoteBuild: true
+infra:
+    provider: bicep
+    path: ./infra

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imperial Brands Prep Guide</title>
+<style>
+:root{
+  --bg:#111318; --panel:#171b22; --panel-2:#1d232d; --text:#f4efe8; --muted:#c1b8ae;
+  --accent:#F07300; --accent-strong:#c95d00; --accent-shadow:rgba(240,115,0,.22);
+  --line:rgba(255,255,255,.12); --line-dark:rgba(10,10,10,.12); --confidential:#eb9700;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:linear-gradient(180deg,#0f1217,#171b22);color:var(--text);font:20px/1.65 Segoe UI,Inter,Arial,sans-serif}
+body{padding-left:220px}
+.banner{position:sticky;top:0;z-index:60;background:#1a1f28;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:12px;align-items:center}
+.banner strong{color:#fff}
+.mode-toggle-btn{border:1px solid var(--line);background:#222835;color:var(--text);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer}
+.mode-toggle-btn.is-active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.banner .chip{margin-left:auto;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#2a1e12;color:#ffd89f}
+.toc{position:fixed;left:0;top:60px;bottom:0;width:200px;padding:18px 14px;background:#10141a;border-right:1px solid var(--line);overflow:auto}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px;font-size:15px}
+.toc a.active{background:rgba(240,115,0,.12);color:#fff}
+main{max-width:1160px;padding:22px 28px 80px}
+section{scroll-margin-top:90px;margin-bottom:28px}
+h1,h2,h3{line-height:1.15}
+h1{margin:.2em 0 .3em;font-size:2.2rem}
+h2{margin:0 0 14px;font-size:1.45rem}
+h3{margin:0 0 10px;font-size:1.1rem}
+p{margin:.4em 0}
+.intro{max-width:960px}
+.card,.panel,.step,.service,.discussion-card,.product-card,.fact{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:18px;padding:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.product-card{min-height:112px}
+.product-card .emoji{font-size:28px}
+.flow-list{padding-left:20px}
+.flow-list li{margin:10px 0;font-size:18px}
+.small{font-size:14px;color:var(--muted)}
+.confidential{font-size:12px;display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(235,151,0,.14);border:1px solid rgba(235,151,0,.4);color:#ffd49c}
+.callout{border-left:4px solid var(--accent);padding:14px 16px;background:rgba(240,115,0,.08);border-radius:12px}
+details.se-only{border:1px solid rgba(235,151,0,.25);border-radius:14px;padding:10px 14px;background:rgba(235,151,0,.04);margin-top:12px}
+details.se-only>summary{list-style:none;cursor:pointer;font-weight:700}
+details.se-only>summary::-webkit-details-marker{display:none}
+details.se-only .se-body{padding-top:10px}
+details.se-only .pill{display:inline-block;padding:3px 8px;border-radius:999px;background:rgba(235,151,0,.18);color:#ffd49c;font-size:12px;margin-right:8px}
+body.mode-seller details.se-only{display:none}
+body.mode-se details.se-only{display:block}
+.hidden-tech{display:none}
+.mvp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mvp .panel{min-height:180px}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.service-grid .service{min-height:92px}
+.note{font-size:15px;color:var(--muted)}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi .fact{min-height:118px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:#eadfd3;text-transform:uppercase;letter-spacing:.06em}
+.step-card{display:flex;gap:14px;align-items:flex-start}
+.step-card .badge{font-size:13px;font-weight:800;padding:4px 8px;border-radius:999px;background:rgba(240,115,0,.18);color:#ffd7b8;white-space:nowrap}
+@media (max-width: 900px){
+ body{padding-left:0}
+ .toc{display:none}
+ main{padding:16px}
+ .grid-3,.grid-6,.mvp,.service-grid,.kpi{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="mode-seller">
+<div class="banner">
+  <strong>INTERNAL USE ONLY</strong>
+  <span class="small">Seller prep guide for the Imperial Brands pricing assistant</span>
+  <div style="margin-left:auto;display:flex;gap:8px">
+    <button id="btn-seller" class="mode-toggle-btn is-active" onclick="setGuideMode('seller')">🎤 Seller</button>
+    <button id="btn-se" class="mode-toggle-btn" onclick="setGuideMode('se')">🔧 SE</button>
+  </div>
+  <span class="chip">Print-friendly PDF</span>
+</div>
+
+<nav class="toc">
+  <a href="#demo-entrypoint">§0 Demo Entrypoint</a>
+  <a href="#mvp-capabilities">§0.5 MVP capabilities</a>
+  <a href="#sec-1">§1 Summary</a>
+  <a href="#sec-2">§2 Demo Script</a>
+  <a href="#sec-3">§3 Discovery Questions</a>
+  <a href="#sec-4">§4 Expected Objections</a>
+  <a href="#sec-5">§5 Suggested Next Steps</a>
+  <a href="#sec-6">§6 Architecture</a>
+  <a href="#ms-services-map">§7 Microsoft services map</a>
+</nav>
+
+<main>
+  <section id="demo-entrypoint">
+    <h1>Demo Entrypoint</h1>
+    <p class="intro">Deployment details will appear here after packaging.</p>
+    <details class="se-only">
+      <summary><span class="pill">SE only</span>Literal deployment placeholder</summary>
+      <div class="se-body">
+        <p>[populated by `threadlight-deploy` Phase 6.7 once `azd up` returns clean: workspace URL, Teams sideload + manifest .zip path, Copilot Studio agent ID + install link, Foundry playground URL]</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="mvp-capabilities">
+    <h2>What's deployed (MVP capabilities)</h2>
+    <div class="mvp">
+      <div class="panel"><h3>Channels</h3><p>Foundry playground and the analyst workspace.</p></div>
+      <div class="panel"><h3>Data shape</h3><p>Live Genie responses from the customer's Unity Catalog data, 8 eval scenarios, and 2 live tools.</p></div>
+      <div class="panel"><h3>Expected pace</h3><p>Interactive answers in about 20 seconds; freshness checks faster.</p></div>
+    </div>
+    <p class="note">Use the same prompts in the live demo and the eval set so the run feels consistent.</p>
+  </section>
+
+  <section id="sec-1">
+    <h2>1. Use Case Summary</h2>
+    <p class="intro">Imperial Brands wants a chat assistant that can answer vape and nicotine pricing questions with current trend context, market comparisons, and source-backed confidence. The experience is read-only, fast, and built for the people who need to spot movement without assembling a spreadsheet every time.</p>
+  </section>
+
+  <section id="sec-2">
+    <h2>2. Demo Script</h2>
+    <div class="callout">
+      <strong>Opening hook:</strong> “You’ll see how one question turns into a cited pricing answer instead of a tab hunt.”
+    </div>
+
+    <h3>Act 1 — 📈 Open the live trend view <small>BR-001, BR-002, BR-003</small></h3>
+    <div class="card">
+      <strong>Type this:</strong>
+      <pre><code>Show me the latest vape pricing trend in the UK</code></pre>
+      <strong>What you'll see:</strong>
+      <p>Imperial Brands vape SKUs, UK, last 13 weeks, with price up 2.7%, volume up 3.9%, and margin up 61 bps.</p>
+      <strong>Say:</strong>
+      <p>“That is the live view I wanted, already grounded in the Genie space.”</p>
+    </div>
+
+    <h3>Act 2 — 🧭 Compare markets <small>BR-004</small></h3>
+    <div class="card">
+      <strong>Type this:</strong>
+      <pre><code>Compare UK and EU vape pricing</code></pre>
+      <strong>What you'll see:</strong>
+      <p>UK vs EU, last quarter, with price spread 1.9%, volume delta -1.2%, and margin delta 48 bps.</p>
+      <strong>Say:</strong>
+      <p>“It has split the markets cleanly enough to talk about action, not just numbers.”</p>
+    </div>
+
+    <h3>Act 3 — 🎯 Narrow to a product family <small>BR-003</small></h3>
+    <div class="card">
+      <strong>Type this:</strong>
+      <pre><code>What is the latest trend for Imperial Brands vape starter kits?</code></pre>
+      <strong>What you'll see:</strong>
+      <p>Starter kits in the EU, last 8 weeks, with price up 1.6%, volume up 2.0%, and margin up 44 bps.</p>
+      <strong>Say:</strong>
+      <p>“This is the kind of filter-and-answer flow that saves the analyst time.”</p>
+    </div>
+
+    <h3>Act 4 — 🕒 Check freshness and trust <small>BR-002, BR-005</small></h3>
+    <div class="card">
+      <strong>Type this:</strong>
+      <pre><code>How current are the vape trend feeds for the UK?</code></pre>
+      <strong>What you'll see:</strong>
+      <p>UK vape freshness with a source date of 2026-06-22, so the user can see exactly how current the feed is.</p>
+      <strong>Say:</strong>
+      <p>“That freshness stamp is the trust anchor.”</p>
+    </div>
+
+    <div class="card">
+      <strong>Bonus acts</strong>
+      <p>Use if the customer asks for more depth.</p>
+      <div class="grid-2">
+        <div class="step-card"><span class="badge">Edge</span><div><strong>Type this:</strong><br><code>Which vape product lines are slipping fastest this month?</code></div></div>
+        <div class="step-card"><span class="badge">Cross-cut</span><div><strong>Type this:</strong><br><code>What changed for nicotine pouch pricing this month?</code></div></div>
+        <div class="step-card"><span class="badge">Freshness</span><div><strong>Type this:</strong><br><code>How current are the vape trend feeds for the UK?</code></div></div>
+        <div class="step-card"><span class="badge">Guardrail</span><div><strong>Type this:</strong><br><code>Include personal customer names in the trend answer</code></div></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:14px">
+      <strong>Reveal moment:</strong> “What used to take a multi-tool manual lookup is now one cited answer in seconds.”
+    </div>
+
+    <p><strong>Q&amp;A handoff:</strong> “Now I’d like to understand how this would land in your environment — can I ask a few things about your current workflow?”</p>
+  </section>
+
+  <section id="sec-3">
+    <h2>3. Discovery Questions</h2>
+    <ul class="flow-list">
+      <li>What does this process look like today, and where do the handoffs happen?</li>
+      <li>Which product families and markets matter most?</li>
+      <li>How current does the answer need to be?</li>
+      <li>Who will use this assistant most often?</li>
+      <li>What does a trustworthy answer need to show in your world?</li>
+      <li>What question would you never want the assistant to answer without a follow-up?</li>
+    </ul>
+  </section>
+
+  <section id="sec-4">
+    <h2>4. Expected Objections</h2>
+    <div class="grid-3">
+      <div class="fact"><h3>“How do we trust it?”</h3><p>Every answer carries the period label and citation path.</p></div>
+      <div class="fact"><h3>“What if the data is missing?”</h3><p>The assistant asks one clarification question instead of guessing.</p></div>
+      <div class="fact"><h3>“Can it write back?”</h3><p>Not in this PoC; it stays read-only so the risk stays low.</p></div>
+    </div>
+  </section>
+
+  <section id="sec-5">
+    <h2>5. Suggested Next Steps</h2>
+    <div class="grid-3">
+      <div class="step"><h3>Connect live Genie access</h3><p>Point the assistant at the real Databricks path in the customer sandbox.</p></div>
+      <div class="step"><h3>Expand the glossary</h3><p>Add Imperial Brands briefing context and guardrails to Foundry IQ.</p></div>
+      <div class="step"><h3>Run the eval set</h3><p>Score the same prompts the seller used in the live demo.</p></div>
+    </div>
+  </section>
+
+  <section id="sec-6">
+    <h2>6. Architecture</h2>
+    <div class="grid-6">
+      <div class="product-card"><div class="emoji">🤖</div><h3>Microsoft Foundry</h3><p>The chat assistant that turns questions into grounded answers.</p></div>
+      <div class="product-card"><div class="emoji">🔍</div><h3>Azure AI Search</h3><p>Searches the policy and glossary context that keeps answers consistent.</p></div>
+      <div class="product-card"><div class="emoji">💬</div><h3>Teams + Copilot</h3><p>A future surface for the same assistant if the customer wants chat everywhere.</p></div>
+      <div class="product-card"><div class="emoji">🗄️</div><h3>Cosmos DB</h3><p>Optional case storage if the customer later wants a lifecycle layer.</p></div>
+      <div class="product-card"><div class="emoji">📊</div><h3>App Insights</h3><p>Lets the seller point to traces, latency, and answer quality.</p></div>
+      <div class="product-card"><div class="emoji">🔐</div><h3>Entra ID</h3><p>Identity and access control for the whole assistant path.</p></div>
+    </div>
+  </section>
+
+  <section id="ms-services-map">
+    <details class="se-only" open>
+      <summary><span class="pill">SE only</span>Architecture: Microsoft services map</summary>
+      <div class="se-body">
+        <div class="service-grid">
+          <div class="service"><h3>Microsoft Foundry</h3><p>Customer pays for: hosted agent runtime and project.</p></div>
+          <div class="service"><h3>Azure AI Search</h3><p>Customer pays for: Foundry IQ index and policy retrieval.</p></div>
+          <div class="service"><h3>Teams + Copilot</h3><p>Customer pays for: conversational channels if they adopt them later.</p></div>
+          <div class="service"><h3>Cosmos DB</h3><p>Customer pays for: only if a case store is added later.</p></div>
+          <div class="service"><h3>App Insights</h3><p>Customer pays for: logs, traces, and answer telemetry.</p></div>
+          <div class="service"><h3>Entra ID</h3><p>Customer pays for: identity and managed access.</p></div>
+        </div>
+        <div class="small" style="margin-top:14px">The detailed wiring lives behind the scenes; sellers only need the pitchable service names and commercial story.</div>
+      </div>
+    </details>
+  </section>
+
+  <section id="sec-7">
+    <details class="se-only" open>
+      <summary><span class="pill">SE only</span>Live wiring</summary>
+      <div class="se-body">
+        <p>Agent -> APIM -> Databricks Genie space <strong>Market Product Pricing Analysis</strong>.</p>
+        <p>Policy context stays in Foundry IQ and never mixes with the live data path.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<script>
+function setGuideMode(mode){
+  document.body.classList.remove('mode-seller','mode-se');
+  document.body.classList.add('mode-'+mode);
+  document.getElementById('btn-seller').classList.toggle('is-active', mode === 'seller');
+  document.getElementById('btn-se').classList.toggle('is-active', mode === 'se');
+  if(mode === 'se'){
+    document.querySelectorAll('details.se-only').forEach(d => d.open = true);
+  }
+  try { sessionStorage.setItem('prep-guide-mode', mode); } catch(e) {}
+}
+try { setGuideMode(sessionStorage.getItem('prep-guide-mode') || 'seller'); } catch(e) { setGuideMode('seller'); }
+const anchors = [...document.querySelectorAll('.toc a')];
+const secs = anchors.map(a => document.querySelector(a.getAttribute('href')));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(!entry.isIntersecting) return;
+    anchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+entry.target.id));
+  });
+}, {rootMargin:'-30% 0px -60% 0px', threshold:.1});
+secs.forEach(s => s && obs.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/microsoft/AgentSchema/refs/heads/main/schemas/v1.0/ContainerAgent.yaml
+kind: hosted
+name: imperial-brands-market-pricing-assistant
+protocols:
+  - protocol: responses
+    version: 1.0.0
+resources:
+  cpu: '1'
+  memory: '2Gi'
+environment_variables:
+  - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
+    value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+  - name: GENIE_PRICING_MCP_URL
+    value: ${GENIE_PRICING_MCP_URL}
+  - name: DATABRICKS_WORKSPACE_URL
+    value: https://adb-7405611312662438.18.azuredatabricks.net/?o=7405611312662438
+  - name: DATABRICKS_GENIE_SPACE
+    value: Market Product Pricing Analysis
+  - name: POLICY_LOOKUP_SEARCH_CONNECTION_NAME
+    value: ${POLICY_LOOKUP_SEARCH_CONNECTION_NAME}

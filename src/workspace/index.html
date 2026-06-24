@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imperial Brands Market Pricing Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Imperial Brands · demo-sandbox workspace</p>
+    <h1>Market Pricing Assistant</h1>
+    <p class="lede">Minimal workspace surface for the Foundry hosted agent, MCP pricing facade, and Databricks Genie-backed pricing trend demo.</p>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>What this workspace is</h2>
+      <p>This deployed page gives sellers and engineers a clean landing surface for the pricing demo. Live question-answering still happens through the hosted agent in Foundry or via the CLI smoke script.</p>
+      <ul>
+        <li>Read-only pricing and trend analysis</li>
+        <li>Imperial Brands vape and nicotine portfolio focus</li>
+        <li>Grounded through Databricks Genie and Azure APIM</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Prompt shortcuts</h2>
+      <ol>
+        <li>Show me the latest vape pricing trend in the UK</li>
+        <li>Compare UK and EU vape pricing</li>
+        <li>What is the latest trend for Imperial Brands vape starter kits?</li>
+        <li>How current are the vape trend feeds for the UK?</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Service map</h2>
+      <p>Hosted agent container → MCP ACA → Azure APIM → Databricks Genie space <strong>Market Product Pricing Analysis</strong>.</p>
+      <p>Policy and glossary context are expected from Foundry IQ / Azure AI Search once tenant-side bootstrap is complete.</p>
+    </section>
+
+    <section class="card note">
+      <h2>Intentional limits</h2>
+      <p>This is a realistic but minimal scaffold. It does <strong>not</strong> pretend the browser is already wired to a production-grade authenticated agent web client.</p>
+    </section>
+  </main>
+</body>
+</html>

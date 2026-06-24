@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imperial Brands Market Pricing Assistant</title>
+<style>
+:root{
+  --brand-primary:#F07300;
+  --brand-bright:#FFA24A;
+  --brand-dark:#4B3C32;
+  --brand-deep:#241B16;
+  --bg-0:#0A0A0A;
+  --bg-1:#121212;
+  --bg-2:#1C1C1C;
+  --text:#FAF7F2;
+  --text-dark:#101010;
+  --muted:#C8C0B8;
+  --line:rgba(255,255,255,.12);
+  --line-dark:rgba(10,10,10,.12);
+  --ms-orange:#F25022; --ms-green:#7FBA00; --ms-blue:#00A4EF; --ms-yellow:#FFB900;
+  --shadow-key:rgba(240,115,0,.22);
+  --ease:cubic-bezier(.21,.61,.35,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg-0);color:var(--text);font-family:Segoe UI,Inter,Arial,sans-serif;overflow:hidden}
+body{display:grid;grid-template-rows:1fr auto}
+.deck{position:relative;min-height:100vh}
+.slide{position:absolute;inset:0;padding:clamp(28px,4vw,56px);display:none;background:linear-gradient(180deg,var(--bg-0),var(--bg-1));}
+.slide.is-active{display:block}
+.slide-inner{height:100%;display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.bg-brand-flood{background:
+radial-gradient(1200px 700px at 20% 20%, rgba(255,162,74,.20), transparent 58%),
+linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-dark) 100%);}
+.bg-light{background:linear-gradient(180deg,#F8F4ED 0%, #EEE7DC 100%);color:var(--text-dark)}
+.bg-light .muted,.bg-light .kicker,.bg-light .slide-no,.bg-light .note-mini{color:#5C534A}
+.brandmark{width:82px;height:82px;border-radius:999px;background:#fff;color:var(--brand-primary);display:grid;place-items:center;font-weight:800;font-size:28px;letter-spacing:.04em;box-shadow:0 18px 48px rgba(0,0,0,.22)}
+.hero-row,.cobrand,.stack,.pill-row,.card-row,.grid-6,.discussion-row,.mini-grid{display:flex;gap:14px;flex-wrap:wrap}
+.title{font-size:clamp(34px,5vw,64px);line-height:.96;margin:0;max-width:14ch}
+.subtitle{font-size:clamp(18px,2.1vw,26px);max-width:52ch;color:var(--muted);margin:0}
+.bg-light .subtitle{color:#5C534A}
+.kicker{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.big{font-size:clamp(44px,7vw,104px);line-height:.9;font-weight:800;letter-spacing:-.05em}
+.big2{font-size:clamp(30px,4.5vw,64px);font-weight:750;line-height:1}
+.card,.panel,.tech,.metric,.fact,.step,.service,.discussion-card,.product-card{border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;background:rgba(255,255,255,.045);backdrop-filter:blur(8px);box-shadow:0 16px 42px rgba(0,0,0,.16)}
+.bg-light .card,.bg-light .panel,.bg-light .tech,.bg-light .metric,.bg-light .fact,.bg-light .step,.bg-light .service,.bg-light .discussion-card,.bg-light .product-card{border-color:var(--line-dark);background:rgba(255,255,255,.55);box-shadow:0 12px 28px rgba(26,26,26,.08)}
+.metric{min-width:180px;flex:1}
+.metric .num{font-size:44px;font-weight:800;line-height:1}
+.metric .lbl{font-size:16px;color:var(--muted);margin-top:6px}
+.bg-light .metric .lbl{color:#665C52}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card h3,.panel h3,.service h3,.discussion-card h3,.product-card h3{margin:0 0 8px;font-size:21px}
+.card p,.panel p,.service p,.discussion-card p,.product-card p,.fact p,.step p{margin:0;color:var(--muted);line-height:1.45}
+.bg-light .card p,.bg-light .panel p,.bg-light .service p,.bg-light .discussion-card p,.bg-light .product-card p,.bg-light .fact p,.bg-light .step p{color:#594F46}
+.cobrand{align-items:center;justify-content:space-between;padding-top:6px}
+.msbar{display:flex;align-items:center;gap:8px;font-weight:700}
+.msdot{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ms1{background:var(--ms-orange)} .ms2{background:var(--ms-green)} .ms3{background:var(--ms-blue)} .ms4{background:var(--ms-yellow)}
+.slide-no{position:absolute;top:24px;right:28px;font-size:14px;color:var(--muted)}
+.progress{position:fixed;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.08)}
+.progress > div{height:100%;width:0%;background:linear-gradient(90deg,var(--brand-primary),var(--brand-bright));transition:width .22s var(--ease)}
+.speaker-notes{position:fixed;right:18px;top:18px;width:min(33vw,520px);height:calc(100vh - 36px);background:rgba(7,8,11,.94);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;display:none;overflow:auto}
+.speaker-notes.on{display:block}
+.speaker-notes h4{margin:0 0 10px}
+.speaker-notes .note{display:none;white-space:pre-wrap;color:#EDE7DE;line-height:1.45}
+.speaker-notes .note.active{display:block}
+.tech{display:flex;align-items:center;gap:10px;min-height:76px}
+.tech svg,.product-card svg,.service svg{width:24px;height:24px;flex:none;fill:currentColor}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:14px}
+.bg-light .pill{background:rgba(255,255,255,.64);border-color:var(--line-dark)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.slide.is-active .reveal.show{opacity:1;transform:none}
+.flip{filter:invert(1)}
+.small{font-size:14px;color:var(--muted)}
+.bg-light .small{color:#665C52}
+.brandline{font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+.brandflag{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--brand-deep);font-weight:800}
+.brandflag .mono{width:34px;height:34px;border-radius:999px;background:var(--brand-primary);color:#fff;display:grid;place-items:center}
+.thin{max-width:900px}
+.sep{height:1px;background:var(--line);margin:2px 0}
+.bg-light .sep{background:var(--line-dark)}
+.icon{width:20px;height:20px;display:inline-block;vertical-align:-3px}
+.hide{display:none}
+@media (max-width: 1000px){.notes{display:none !important}.grid-3,.grid-2,.grid-6{grid-template-columns:1fr}.title{max-width:none}.big{font-size:56px}}
+</style>
+<svg class="hide" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ico-search" viewBox="0 0 24 24"><path d="M10 4a6 6 0 104.24 10.24L19 19l2-2-4.76-4.76A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5.25-3.4 9.7-8 10-4.6-.3-8-4.75-8-10V6l8-4z"/></symbol>
+    <symbol id="ico-graph" viewBox="0 0 24 24"><path d="M4 19h16v2H2V3h2v16zm3-4l3-4 3 2 5-7 2 1-6 9-3-2-3 4-4-3 1-1z"/></symbol>
+    <symbol id="ico-stack" viewBox="0 0 24 24"><path d="M12 3l9 4-9 4-9-4 9-4zm-7 8l7 3 7-3v3l-7 3-7-3v-3zm0 6l7 3 7-3v3l-7 3-7-3v-3z"/></symbol>
+    <symbol id="ico-bot" viewBox="0 0 24 24"><path d="M9 2h6v2h3a3 3 0 013 3v8a5 5 0 01-5 5H8a5 5 0 01-5-5V7a3 3 0 013-3h3V2zm0 7h2v2H9V9zm4 0h2v2h-2V9zM9 15h6v2H9v-2z"/></symbol>
+    <symbol id="ico-lock" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 1110 0v2h1a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2h1zm2 0h6V8a3 3 0 10-6 0v2z"/></symbol>
+    <symbol id="ico-chart" viewBox="0 0 24 24"><path d="M4 19h16v2H2V3h2v16zm3-2V9h3v8H7zm5 0V5h3v12h-3zm5 0v-6h3v6h-3z"/></symbol>
+    <symbol id="ico-eye" viewBox="0 0 24 24"><path d="M12 5c5.5 0 9.5 4.5 10.5 7-.9 2.5-5 7-10.5 7S2.5 14.5 1.5 12C2.5 9.5 6.5 5 12 5zm0 2C8 7 4.7 10.1 3.6 12 4.7 13.9 8 17 12 17s7.3-3.1 8.4-5C19.3 10.1 16 7 12 7zm0 1.5A3.5 3.5 0 1112 16a3.5 3.5 0 010-7z"/></symbol>
+    <symbol id="ico-gear" viewBox="0 0 24 24"><path d="M19.4 13.5l1.6 1.2-2 3.5-1.9-.6a7.5 7.5 0 01-1.6.9l-.4 2h-4l-.4-2a7.5 7.5 0 01-1.6-.9l-1.9.6-2-3.5 1.6-1.2a7.5 7.5 0 010-1.8L4.2 10.5l2-3.5 1.9.6c.5-.4 1-.7 1.6-.9l.4-2h4l.4 2c.6.2 1.1.5 1.6.9l1.9-.6 2 3.5-1.6 1.2c.1.6.1 1.2 0 1.8zM12 9a3 3 0 100 6 3 3 0 000-6z"/></symbol>
+    <symbol id="ico-wave" viewBox="0 0 24 24"><path d="M2 14c2 0 2-4 4-4s2 4 4 4 2-4 4-4 2 4 4 4 2-4 4-4v2c-2 0-2 4-4 4s-2-4-4-4-2 4-4 4-2-4-4-4-2 4-4 4v-2z"/></symbol>
+    <symbol id="ico-dashboard" viewBox="0 0 24 24"><path d="M3 4h18v16H3V4zm2 2v12h14V6H5zm1 9h4V8H6v7zm5 0h3V8h-3v7zm4 0h4v-4h-4v4z"/></symbol>
+    <symbol id="ico-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zm0 5l-1 7h2l-1-7zm0 10a1.3 1.3 0 100 2.6A1.3 1.3 0 0012 18z"/></symbol>
+    <symbol id="ico-map" viewBox="0 0 24 24"><path d="M9 3l6 2 6-2v16l-6 2-6-2-6 2V5l6-2zm0 2.2L5 6.5v11l4-1.3V5.2zm6 0v11l4-1.3v-11l-4 1.3z"/></symbol>
+    <symbol id="ico-spark" viewBox="0 0 24 24"><path d="M13 2l-2 7h7l-7 13 2-7H6l7-13z"/></symbol>
+    <symbol id="ico-link" viewBox="0 0 24 24"><path d="M10 13l4-4 1.4 1.4-4 4L10 13zM7 18a4 4 0 010-5.7l2-2 1.4 1.4-2 2A2 2 0 108.8 17l2-2 1.4 1.4-2 2A4 4 0 017 18zm10-12a4 4 0 010 5.7l-2 2-1.4-1.4 2-2A2 2 0 1015.2 7l-2 2-1.4-1.4 2-2A4 4 0 0117 6z"/></symbol>
+    <symbol id="ico-cloud" viewBox="0 0 24 24"><path d="M7 18h11a4 4 0 00.4-8 6 6 0 00-11.7 1.5A3.5 3.5 0 007 18z"/></symbol>
+    <symbol id="ico-data" viewBox="0 0 24 24"><path d="M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zm0 8c4.4 0 8-1.3 8-3v4c0 1.7-3.6 3-8 3s-8-1.3-8-3V7c0 1.7 3.6 3 8 3zm0 6c4.4 0 8-1.3 8-3v4c0 1.7-3.6 3-8 3s-8-1.3-8-3v-4c0 1.7 3.6 3 8 3z"/></symbol>
+    <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M4 4h16v11H9l-5 5V4zm2 2v8h8v1.2L15.2 14H18V6H6z"/></symbol>
+  </defs>
+</svg>
+</head>
+<body>
+<div class="deck">
+  <section class="slide bg-brand-flood is-active" data-states="2">
+    <div class="slide-inner">
+      <div class="slide-no">1 / 11</div>
+      <div class="hero-row">
+        <div class="brandmark reveal show">IB</div>
+        <div class="thin">
+          <div class="brandline reveal show">Imperial Brands × Foundry × Databricks</div>
+          <h1 class="title reveal show">One answer for vape pricing trends.</h1>
+          <p class="subtitle reveal">Ask in chat, query the Genie space, and get a cited market view without jumping across tabs.</p>
+        </div>
+      </div>
+      <div class="cobrand">
+        <div class="msbar"><span class="msdot ms1"></span><span class="msdot ms2"></span><span class="msdot ms3"></span><span class="msdot ms4"></span>Microsoft × Imperial Brands</div>
+        <div class="small">Read-only pricing intelligence</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-states="1">
+    <div class="slide-inner">
+      <div class="slide-no">2 / 11</div>
+      <div>
+        <div class="kicker">Context</div>
+        <h2 class="big2">“I need one place to see product and pricing movement.”</h2>
+        <p class="subtitle thin">The assistant is built for pricing analysts who need a fast, defensible answer on vapes and related nicotine products, not a notebook hunt.</p>
+      </div>
+      <div class="grid-3">
+        <div class="panel"><h3>What it covers</h3><p>vapes, starter kits, pods, and nicotine pouch trend questions</p></div>
+        <div class="panel"><h3>What it avoids</h3><p>writes, approvals, and any unsupported business action</p></div>
+        <div class="panel"><h3>What the room sees</h3><p>one cited answer with a period label and comparison when needed</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide bg-brand-flood" data-states="3">
+    <div class="slide-inner">
+      <div class="slide-no">3 / 11</div>
+      <div>
+        <div class="kicker">Friction</div>
+        <h2 class="title">Three hops, two handoffs, one answer.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="metric"><div class="num">3</div><div class="lbl">systems in the answer path: Foundry, APIM, Databricks</div></div>
+        <div class="metric"><div class="num">2</div><div class="lbl">manual handoffs before a usable trend view appears</div></div>
+        <div class="metric"><div class="num">1</div><div class="lbl">place the analyst wants to ask the question</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide bg-brand-flood" data-states="2">
+    <div class="slide-inner">
+      <div class="slide-no">4 / 11</div>
+      <div>
+        <div class="kicker">The shift</div>
+        <h2 class="big2">From tab chasing to a cited market answer.</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Before</h3><p>Search, export, compare, and restate the same question across tools.</p></div>
+        <div class="card"><h3>After</h3><p>Ask once, compare the slices, and get the period, delta, and citation together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-states="1">
+    <div class="slide-inner">
+      <div class="slide-no">5 / 11</div>
+      <div>
+        <div class="kicker">Preview answer</div>
+        <div class="panel">
+          <p class="small">Q: Show me the latest vape pricing trend in the UK</p>
+          <h2 class="big2">UK vapes are up 2.7% in price, with volume up 3.9% and margin up 61 bps.</h2>
+          <p class="small">Source: Databricks Genie space <strong>Market Product Pricing Analysis</strong> · period: last 13 weeks</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide bg-brand-flood" data-states="1">
+    <div class="slide-inner">
+      <div class="slide-no">6 / 11</div>
+      <div>
+        <div class="kicker">Live-demo cue</div>
+        <h2 class="title">Now let's watch the answer land.</h2>
+        <p class="subtitle thin">This is where the seller switches from the talk track to the live chat and lets the data speak for itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-states="1">
+    <div class="slide-inner">
+      <div class="slide-no">7 / 11</div>
+      <div class="kicker">Skill chain</div>
+      <div class="stack">
+        <div class="tech"><svg class="icon"><use href="#ico-search"/></svg><strong>policy_lookup</strong><span class="small">Foundry IQ guardrails and glossary</span></div>
+        <div class="tech"><svg class="icon"><use href="#ico-link"/></svg><strong>ib_genie_query</strong><span class="small">APIM route into Databricks Genie</span></div>
+        <div class="tech"><svg class="icon"><use href="#ico-chat"/></svg><strong>answer</strong><span class="small">cited summary with comparison</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-states="1">
+    <div class="slide-inner">
+      <div class="slide-no">8 / 11</div>
+      <div class="kicker">Platform stack</div>
+      <div class="grid-3">
+        <div class="tech"><svg class="icon"><use href="#ico-chat"/></svg><div><strong>Surface</strong><br><span class="small">Foundry chat and workspace</span></div></div>
+        <div class="tech"><svg class="icon"><use href="#ico-cloud"/></svg><div><strong>Gateway</strong><br><span class="small">Azure APIM to Databricks</span></div></div>
+        <div class="tech"><svg class="icon"><use href="#ico-data"/></svg><div><strong>Data</strong><br><span class="small">Unity Catalog and Genie space</span></div></div>
+        <div class="tech"><svg class="icon"><use href="#ico-search"/></svg><div><strong>Knowledge</strong><br><span class="small">Foundry IQ policy index</span></div></div>
+        <div class="tech"><svg class="icon"><use href="#ico-lock"/></svg><div><strong>Identity</strong><br><span class="small">DefaultAzureCredential path</span></div></div>
+        <div class="tech"><svg class="icon"><use href="#ico-dashboard"/></svg><div><strong>Observability</strong><br><span class="small">traceable, read-only answers</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide bg-light" data-states="1">
+    <div class="slide-inner">
+      <div class="slide-no">9 / 11</div>
+      <div>
+        <div class="kicker">Posture</div>
+        <h2 class="big2">Governed, read-only, and audit-friendly.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="fact"><h3>Guardrail</h3><p>no writes, no approvals, no unsupported recommendation claims</p></div>
+        <div class="fact"><h3>Trust</h3><p>every answer carries the Genie space and period label</p></div>
+        <div class="fact"><h3>Control</h3><p>identity stays managed, and policy context stays separate from live data</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide bg-brand-flood" data-states="1">
+    <div class="slide-inner">
+      <div class="slide-no">10 / 11</div>
+      <div class="kicker">Follow-up proposal</div>
+      <div class="discussion-row">
+        <div class="discussion-card"><h3>Step 01</h3><p>Connect the live Genie path to a customer sandbox.</p></div>
+        <div class="discussion-card"><h3>Step 02</h3><p>Add the Imperial Brands glossary and guardrail index to Foundry IQ.</p></div>
+        <div class="discussion-card"><h3>Step 03</h3><p>Run a short eval set against the same prompts the seller will use live.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide bg-brand-flood" data-states="1">
+    <div class="slide-inner">
+      <div class="slide-no">11 / 11</div>
+      <div class="brandmark">IB</div>
+      <h2 class="title">Thank you.</h2>
+      <div class="cobrand">
+        <div class="msbar"><span class="msdot ms1"></span><span class="msdot ms2"></span><span class="msdot ms3"></span><span class="msdot ms4"></span>Microsoft × Imperial Brands</div>
+        <div class="small">Pricing intelligence, one conversation at a time</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="speaker-notes" id="notes"><h4>Speaker notes</h4>
+  <div class="note active" data-for="1">Open with the customer name and the one-line promise: ask once, get a cited trend answer.</div>
+  <div class="note" data-for="2">Anchor the room on the analyst workflow, not on the plumbing.</div>
+  <div class="note" data-for="3">Use the three numbers as the visual tax of the current workflow.</div>
+  <div class="note" data-for="4">Bridge from effort to outcome: one question, one answer, one citation.</div>
+  <div class="note" data-for="5">Use this as the insurance slide if the live path stalls.</div>
+  <div class="note" data-for="6">Cue the live demo in one sentence and then stop talking.</div>
+  <div class="note" data-for="7">Say the tool names exactly as written.</div>
+  <div class="note" data-for="8">Explain the stack from surface to observability, top down.</div>
+  <div class="note" data-for="9">Land on governance and read-only control.</div>
+  <div class="note" data-for="10">Offer the room three concrete next steps, not commitments.</div>
+  <div class="note" data-for="11">Close cleanly. Pause after Thank you.</div>
+</div>
+
+<div class="progress"><div id="bar"></div></div>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const notes = [...document.querySelectorAll('.note')];
+  const bar = document.getElementById('bar');
+  const notesPanel = document.getElementById('notes');
+  let idx = 0, state = 1, blackout = false;
+
+  function show(i, resetState = true) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    if (resetState) state = 1;
+    slides.forEach((s, n) => {
+      s.classList.toggle('is-active', n === idx);
+      if (n === idx) {
+        const max = parseInt(s.dataset.states || '1', 10);
+        s.querySelectorAll('.reveal').forEach(el => {
+          const step = parseInt(el.dataset.step || '1', 10);
+          el.classList.toggle('show', step <= state || max === 1);
+        });
+      }
+    });
+    notes.forEach(n => n.classList.toggle('active', n.dataset.for === String(idx + 1)));
+    bar.style.width = ((idx + 1) / slides.length * 100) + '%';
+    document.body.classList.toggle('blackout', blackout);
+  }
+
+  function next() {
+    const max = parseInt(slides[idx].dataset.states || '1', 10);
+    if (state < max) { state += 1; show(idx, false); return; }
+    show(idx + 1, true);
+  }
+
+  function prev() { show(idx - 1, true); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (e.key === 'F' || e.key === 'f') { document.documentElement.requestFullscreen?.(); }
+    else if (e.key === 'S' || e.key === 's') { notesPanel.classList.toggle('on'); }
+    else if (e.key === 'B' || e.key === 'b') { blackout = !blackout; document.body.style.background = blackout ? '#000' : ''; }
+    else if (/^[0-9]$/.test(e.key)) { const n = parseInt(e.key,10); if (n > 0 && n <= slides.length) show(n - 1); }
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

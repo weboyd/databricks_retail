@@ -1,0 +1,16 @@
+{
+  "name": "imperial-brands-market-pricing-assistant",
+  "model": "gpt-5.4",
+  "temperature": 0.2,
+  "max_turns": 3,
+  "default_surface": "Foundry playground",
+  "tools": [
+    "policy_lookup",
+    "ib_genie_query"
+  ],
+  "answer_style": {
+    "citations_required": true,
+    "comparison_required_for_multi_market_prompts": true,
+    "clarification_required_when_ambiguous": true
+  }
+}
