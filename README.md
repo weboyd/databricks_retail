@@ -15,6 +15,8 @@ Foundry agent -> Azure APIM -> Databricks Genie -> Unity Catalog
 
 Policy context -> Foundry IQ -> agent response
 
+![Infra architecture diagram](docs/output/architecture.png)
+
 ## Project files
 
 - `specs/SPEC.md` - business specification
