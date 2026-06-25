@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" modified="2026-06-24T19:16:00.000Z" agent="Copilot CLI" version="24.7.17" type="device">
+  <diagram id="bottom-up-technical" name="Bottom-Up Technical Architecture">
+    <mxGraphModel dx="1600" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="2" value="Databricks Workspace" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#059669;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="1120" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="Unity Catalog" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="980" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="Databricks Genie&#xa;Market Product Pricing Analysis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="840" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="Azure API Management" style="shape=mxgraph.azure.architecture.api_management;rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="700" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="genie-pricing-mcp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="560" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="Azure Container Apps Environment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="420" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="Workspace UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5d0fe;strokeColor=#d946ef;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="280" width="560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="Foundry Chat Agent" style="shape=mxgraph.azure.architecture.ai_foundry;rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="140" width="560" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="10" value="Foundry IQ / policy_lookup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="140" width="280" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="Application Insights" style="shape=mxgraph.azure.architecture.monitor;rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#0ea5e9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="280" width="280" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="infra/main.bicep&#xa;subscription-scope" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1e3a8a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="420" width="280" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="ACR + UAMI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="560" width="280" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="14" value="" style="endArrow=block;html=1;strokeColor=#1d4ed8;rounded=0;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="" style="endArrow=block;html=1;strokeColor=#1d4ed8;rounded=0;" edge="1" parent="1" source="3" target="4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="" style="endArrow=block;html=1;strokeColor=#1d4ed8;rounded=0;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="" style="endArrow=block;html=1;strokeColor=#1d4ed8;rounded=0;" edge="1" parent="1" source="5" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="" style="endArrow=block;html=1;strokeColor=#1d4ed8;rounded=0;" edge="1" parent="1" source="6" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="" style="endArrow=block;html=1;strokeColor=#1d4ed8;rounded=0;" edge="1" parent="1" source="7" target="8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="" style="endArrow=block;html=1;strokeColor=#1d4ed8;rounded=0;" edge="1" parent="1" source="8" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="" style="endArrow=block;html=1;strokeColor=#7c3aed;rounded=0;dashed=1;" edge="1" parent="1" source="9" target="10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="" style="endArrow=block;html=1;strokeColor=#0ea5e9;rounded=0;dashed=1;" edge="1" parent="1" source="9" target="11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="" style="endArrow=block;html=1;strokeColor=#1e3a8a;rounded=0;dashed=1;" edge="1" parent="1" source="12" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="" style="endArrow=block;html=1;strokeColor=#d97706;rounded=0;dashed=1;" edge="1" parent="1" source="13" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,3 @@
+[submodule "tools/diagram-generator"]
+	path = tools/diagram-generator
+	url = https://github.com/Shailender-Youtube/Architecture_Diagrams_Python_AI

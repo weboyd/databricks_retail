@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1400" viewBox="0 0 1600 1400">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#1d4ed8"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 30px Segoe UI, Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 600 16px Segoe UI, Arial, sans-serif; fill: #334155; }
+      .label { font: 700 19px Segoe UI, Arial, sans-serif; fill: #0f172a; }
+      .small { font: 14px Segoe UI, Arial, sans-serif; fill: #334155; }
+      .tiny { font: 12px Segoe UI, Arial, sans-serif; fill: #64748b; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 18; ry: 18; }
+      .lane { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 10 6; rx: 24; ry: 24; }
+      .line { stroke: #1d4ed8; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .line-soft { stroke: #64748b; stroke-width: 2.2; fill: none; marker-end: url(#arrow); stroke-dasharray: 7 5; }
+      .badge { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+      .badge2 { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 2; }
+      .badge3 { fill: #ecfdf5; stroke: #059669; stroke-width: 2; }
+      .badge4 { fill: #fffbeb; stroke: #d97706; stroke-width: 2; }
+      .badge5 { fill: #fef2f2; stroke: #dc2626; stroke-width: 2; }
+      .tag { font: 700 14px Segoe UI, Arial, sans-serif; fill: #0f172a; }
+      .section { font: 700 16px Segoe UI, Arial, sans-serif; fill: #1e293b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1400" class="bg"/>
+  <text x="60" y="52" class="title">Imperial Brands Market Pricing Assistant — bottom-up technical architecture</text>
+  <text x="60" y="80" class="subtitle">Databricks data source at the bottom, then the Genie/APIM/MCP/Foundry layers above it</text>
+
+  <rect x="120" y="120" width="1360" height="1160" class="lane"/>
+  <text x="150" y="156" class="section">Data and platform stack</text>
+
+  <!-- bottom -->
+  <rect x="520" y="1120" width="560" height="96" class="box" fill="#dcfce7"/>
+  <circle cx="575" cy="1168" r="24" class="badge3"/>
+  <text x="575" y="1174" text-anchor="middle" class="tag">DB</text>
+  <text x="620" y="1156" class="label">Databricks Workspace</text>
+  <text x="620" y="1180" class="small">existing Unity Catalog-backed workspace</text>
+  <text x="620" y="1202" class="tiny">holds the pricing and product data already in place</text>
+
+  <rect x="520" y="980" width="560" height="96" class="box" fill="#dcfce7"/>
+  <circle cx="575" cy="1028" r="24" class="badge3"/>
+  <text x="575" y="1034" text-anchor="middle" class="tag">UC</text>
+  <text x="620" y="1016" class="label">Unity Catalog</text>
+  <text x="620" y="1040" class="small">governed tables / views</text>
+  <text x="620" y="1062" class="tiny">products, price trends, and supporting data</text>
+
+  <rect x="520" y="840" width="560" height="96" class="box" fill="#fee2e2"/>
+  <circle cx="575" cy="888" r="24" class="badge5"/>
+  <text x="575" y="894" text-anchor="middle" class="tag">GENIE</text>
+  <text x="620" y="876" class="label">Databricks Genie</text>
+  <text x="620" y="900" class="small">Market Product Pricing Analysis</text>
+  <text x="620" y="922" class="tiny">space queried by the MCP tool</text>
+
+  <rect x="520" y="700" width="560" height="96" class="box" fill="#fffbeb"/>
+  <circle cx="575" cy="748" r="24" class="badge4"/>
+  <text x="575" y="754" text-anchor="middle" class="tag">APIM</text>
+  <text x="620" y="736" class="label">Azure API Management</text>
+  <text x="620" y="760" class="small">controlled gateway for the Genie tool</text>
+  <text x="620" y="782" class="tiny">managed identity / Entra auth path</text>
+
+  <rect x="520" y="560" width="560" height="96" class="box" fill="#dbeafe"/>
+  <circle cx="575" cy="608" r="24" class="badge"/>
+  <text x="575" y="614" text-anchor="middle" class="tag">MCP</text>
+  <text x="620" y="596" class="label">genie-pricing-mcp</text>
+  <text x="620" y="620" class="small">FastMCP service in Azure Container Apps</text>
+  <text x="620" y="642" class="tiny">calls Genie, formats the answer, returns JSON</text>
+
+  <rect x="520" y="420" width="560" height="96" class="box" fill="#f5f3ff"/>
+  <circle cx="575" cy="468" r="24" class="badge2"/>
+  <text x="575" y="474" text-anchor="middle" class="tag">ENV</text>
+  <text x="620" y="456" class="label">Azure Container Apps Environment</text>
+  <text x="620" y="480" class="small">shared runtime for MCP and workspace UI</text>
+  <text x="620" y="502" class="tiny">managedEnvironment + shared UAMI + ACR pulls</text>
+
+  <rect x="520" y="280" width="560" height="96" class="box" fill="#f5d0fe"/>
+  <circle cx="575" cy="328" r="24" class="badge2"/>
+  <text x="575" y="334" text-anchor="middle" class="tag">UI</text>
+  <text x="620" y="316" class="label">Workspace UI</text>
+  <text x="620" y="340" class="small">analyst-facing container app</text>
+  <text x="620" y="362" class="tiny">operator panel for the pricing assistant</text>
+
+  <rect x="520" y="140" width="560" height="96" class="box" fill="#eff6ff"/>
+  <circle cx="575" cy="188" r="24" class="badge"/>
+  <text x="575" y="194" text-anchor="middle" class="tag">AI</text>
+  <text x="620" y="176" class="label">Foundry Chat Agent</text>
+  <text x="620" y="200" class="small">imperial-brands-market-pricing-assistant</text>
+  <text x="620" y="222" class="tiny">tool use: policy_lookup and ib_genie_query</text>
+
+  <!-- side rail -->
+  <rect x="1120" y="140" width="280" height="96" class="box" fill="#f5f3ff"/>
+  <circle cx="1170" cy="188" r="24" class="badge2"/>
+  <text x="1170" y="194" text-anchor="middle" class="tag">IQ</text>
+  <text x="1215" y="176" class="label">Foundry IQ</text>
+  <text x="1215" y="200" class="small">policy_lookup</text>
+  <text x="1215" y="222" class="tiny">glossary, guardrails, brand context</text>
+
+  <rect x="1120" y="280" width="280" height="96" class="box" fill="#eff6ff"/>
+  <circle cx="1170" cy="328" r="24" class="badge"/>
+  <text x="1170" y="334" text-anchor="middle" class="tag">OBS</text>
+  <text x="1215" y="316" class="label">Application Insights</text>
+  <text x="1215" y="340" class="small">telemetry and traces</text>
+  <text x="1215" y="362" class="tiny">agent, MCP, workspace runtime</text>
+
+  <rect x="1120" y="420" width="280" height="96" class="box" fill="#fffbeb"/>
+  <circle cx="1170" cy="468" r="24" class="badge4"/>
+  <text x="1170" y="474" text-anchor="middle" class="tag">RG</text>
+  <text x="1215" y="456" class="label">infra/main.bicep</text>
+  <text x="1215" y="480" class="small">subscription-scope entrypoint</text>
+  <text x="1215" y="502" class="tiny">creates the resource group and wires rg-resources</text>
+
+  <rect x="1120" y="560" width="280" height="96" class="box" fill="#e2e8f0"/>
+  <circle cx="1170" cy="608" r="24" class="badge"/>
+  <text x="1170" y="614" text-anchor="middle" class="tag">ACR</text>
+  <text x="1215" y="596" class="label">ACR + UAMI</text>
+  <text x="1215" y="620" class="small">container registry and identity</text>
+  <text x="1215" y="642" class="tiny">shared image pull for both container apps</text>
+
+  <!-- arrows up -->
+  <path d="M800 1120 L800 1076" class="line"/>
+  <path d="M800 980 L800 936" class="line"/>
+  <path d="M800 840 L800 796" class="line"/>
+  <path d="M800 700 L800 656" class="line"/>
+  <path d="M800 560 L800 516" class="line"/>
+  <path d="M800 420 L800 376" class="line"/>
+  <path d="M800 280 L800 236" class="line"/>
+
+  <!-- side connections -->
+  <path d="M1100 188 L1120 188" class="line-soft"/>
+  <path d="M1100 328 L1120 328" class="line-soft"/>
+  <path d="M1100 468 L1120 468" class="line-soft"/>
+  <path d="M1100 608 L1120 608" class="line-soft"/>
+  <path d="M1080 760 C 1140 760, 1140 328, 1120 328" class="line-soft"/>
+
+  <text x="535" y="1260" class="subtitle">Flow: Databricks Workspace → Unity Catalog → Genie → APIM → MCP → Foundry Chat</text>
+  <text x="1120" y="1260" class="tiny">Foundry IQ and telemetry sit alongside the main path</text>
+</svg>
